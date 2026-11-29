@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="welcome-screen">
+    <div class="welcome-logo">
+        Frisbee Hub <span>🥏</span>
+    </div>
+</div>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<div id="userHeaderBar" style="display: none; background: #ffffff; padding: 15px 20px; border-bottom: 2px solid #e2e8f0; font-family: 'Cairo', sans-serif; text-align: right; position: relative; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="display: flex; justify-content: space-between; align-items: center; max-width: 450px; margin: 0 auto; direction: rtl;">
+        <div style="font-size: 16px; font-weight: bold; color: #1e293b;">
+            مرحباً، <span id="headerUserName">المستخدم</span> <span id="headerUserIcon">👤</span>
+        </div>
+        <button id="toggleProfileBtn" style="background: #0284c7; color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: bold;">
+            ملفي وسجل تماريني 📂
+        </button>
+    </div>
+
+    <div id="dropdownProfileMenu" style="display: none; max-width: 450px; margin: 10px auto 0 auto; background: #f8fafc; border: 2px solid #0284c7; border-radius: 8px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); direction: rtl;">
+      <p style="margin: 5px 0; font-size: 14px; color: #0284c7;"><strong>الرقم التسلسلي للحساب 🔑:</strong> <span id="dropSerial" style="font-family: monospace; font-weight: bold;">-</span></p>
+        <h4 style="margin: 0 0 10px 0; color: #0284c7; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px;">📋 بياناتك الشخصية:</h4>
+        <p style="margin: 5px 0; font-size: 14px;"><strong>رقم الهوية:</strong> <span id="dropId">-</span></p>
+        <p style="margin: 5px 0; font-size: 14px;"><strong>الدور:</strong> <span id="dropRole">-</span></p>
+        <p style="margin: 5px 0; font-size: 14px;"><strong>البلد:</strong> <span id="dropCountry">-</span></p>
+
+        <h4 style="margin: 15px 0 10px 0; color: #b45309; border-bottom: 1px solid #fde68a; padding-bottom: 5px;">🥏 سجل التمارين المسجلة:</h4>
+        <ul id="myGamesHistoryList" style="list-style: none; padding: 0; margin: 0; font-size: 13px; color: #334155; max-height: 120px; overflow-y: auto;">
+            <li id="noGamesMessage" style="color: #94a3b8; font-style: italic;">لم تسجل في أي تمرين بعد.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Frisbee Hub 🥏</h2>
+            <p>مرحباً بكِ في مجتمع الفريسبي الأول</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="tab-btn active" id="loginTab">تسجيل الدخول</button>
+            <button class="tab-btn" id="signupTab">إنشاء حساب جديد</button>
+        </div>
+
+        <form class="auth-form" id="authForm">
+            <div class="input-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="authEmail" placeholder="example@mail.com" required>
+            </div>
+
+            <div id="loginFields">
+                <div class="input-group">
+                    <label>كلمة المرور 🔒</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+            </div>
+
+            <div id="signupOnlyFields" style="display: none;">
+                <div class="input-group">
+                    <label>الاسم الكامل 👤</label>
+                    <input type="text" id="signupName" placeholder="اسمك الكريم">
+                </div>
+
+                <div class="input-group">
+                    <label>رقم الجوال 📱</label>
+                    <input type="tel" id="signupPhone" placeholder="05xxxxxxxx">
+                </div>
+
+                <div class="input-group">
+                    <label>رقم الهوية الوطنية / الإقامة 🆔</label>
+                    <input type="text" id="signupNationalId" placeholder="1xxxxxxxxx" maxlength="10">
+                </div>
+
+                <div class="input-group">
+                    <label>البلد 🗺️</label>
+                    <select id="signupCountry" style="padding: 12px; border: 2px solid #cbd5e1; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 15px; width: 100%; outline: none;">
+                        <option value="" disabled selected>اختر بلد الإقامة</option>
+                        <option value="SA">المملكة العربية السعودية 🇸🇦</option>
+                        <option value="AE">الإمارات العربية المتحدة 🇦🇪</option>
+                        <option value="KW">الكويت 🇰🇼</option>
+                        <option value="QA">قطر 🇶🇦</option>
+                        <option value="BH">البحرين 🇧🇭</option>
+                        <option value="OM">عُمان 🇴🇲</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>الجنس 👤</label>
+                    <div style="display: flex; gap: 20px; margin-top: 5px; direction: rtl;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
+                            <input type="radio" name="userGender" value="female" checked style="width: 18px; height: 18px;"> 
+                            <span>أنثى 👩</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
+                            <input type="radio" name="userGender" value="male" style="width: 18px; height: 18px;"> 
+                            <span>ذكر 👨</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>نوع الحساب (الدور) 🎯</label>
+                    <div style="display: flex; gap: 20px; margin-top: 5px; direction: rtl;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
+                            <input type="radio" name="userRole" value="player" checked style="width: 18px; height: 18px;"> 
+                            <span>متدرب / لاعب 🥏</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
+                            <input type="radio" name="userRole" value="coach" style="width: 18px; height: 18px;"> 
+                            <span>مدرب / كوتش 📋</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>كلمة المرور الجديدة 🔑</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••">
+                    <small style="color: #64748b; font-size: 11px; margin-top: 4px; display: block; line-height: 1.4;">
+                        يجب أن تحوي 8 خانات، تشمل رقماً، وحروفاً صغيرة، و 3 حروف كبيرة.
+                    </small>
+                </div>
+
+                <div class="input-group">
+                    <label>تأكيد كلمة المرور ✅</label>
+                    <input type="password" id="confirmPassword" placeholder="••••••••">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitAuthBtn">دخول للمنصة 🚀</button>
+        </form>
+    </div>
+</div>
+
+<div class="coach-panel" id="coachPanel" style="margin: 40px auto; max-width: 450px; display: block; clear: both;">
+    <div class="auth-card" style="border: 2px dashed #0284c7; background-color: #f0f9ff;">
+        <div class="auth-header" style="text-align: right; padding-bottom: 10px;">
+            <h3 style="color: #0369a1; font-weight: 800; margin: 0;">📋 لوحة الكابتن - إضافة تمرين جديد</h3>
+            <p style="font-size: 13px; color: #0c4a6e; margin: 5px 0 0 0;">املي بيانات التمرين عشان تظهر فوراً لجميع اللاعبين في المنصة</p>
+        </div>
+
+        <form id="addGameForm" class="auth-form">
+            <div class="input-group">
+                <label>يوم التمرين 📅</label>
+                <select id="gameDay" required style="padding: 12px; border: 2px solid #cbd5e1; border-radius: 6px; font-family: 'Cairo', sans-serif; width: 100%;">
+                    <option value="" disabled selected>اختر اليوم</option>
+                    <option value="الأحد">الأحد</option>
+                    <option value="الإثنين">الإثنين</option>
+                    <option value="الثلاثاء">الثلاثاء</option>
+                    <option value="الأربعاء">الأربعاء</option>
+                    <option value="الخميس">الخميس</option>
+                    <option value="الجمعة">الجمعة</option>
+                    <option value="السبت">السبت</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>اسم الملعب 🏟️</label>
+                <input type="text" id="gameFieldName" placeholder="مثال: ملعب الرياض، ملاعب الحمراء..." required>
+            </div>
+
+            <div class="input-group">
+                <label>وقت التمرين ⏰</label>
+                <input type="text" id="gameTime" placeholder="مثال: 08:30 مساءً" required>
+            </div>
+
+            <div class="input-group">
+                <label>اسم الكابتن / المدرب 👤</label>
+                <input type="text" id="gameCoach" placeholder="اسم الكابتن المسؤول عن التمرين" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="background-color: #0284c7;">نشر التمرين في المنصة 🚀</button>
+        </form>
+    </div>
+</div>
+
+<div style="max-width: 450px; margin: 40px auto 10px auto; text-align: right; font-family: 'Cairo', sans-serif;">
+    <h3 style="color: #1e293b; font-weight: 800; border-bottom: 3px solid #0284c7; display: inline-block; padding-bottom: 5px;">🎯 التمارين الجاهزة للتسجيل</h3>
+</div>
+
+<div class="games-container" id="allGamesContainer" style="margin-bottom: 60px;">
+    
+    <div class="game-card" style="margin-bottom: 20px; position: relative;">
+        <button class="delete-game-btn" style="position: absolute; top: 10px; left: 10px; background-color: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; font-family: 'Cairo', sans-serif; font-size: 12px; cursor: pointer; z-index: 10;">
+            إلغاء التمرين ❌
+        </button>
+        <div class="field-image-container">
+            <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=500" alt="Frisbee Field" class="field-image">
+            <span class="seats-badge">تمرين الملاعب المتاحة 🎯</span>
+        </div>
+        <div class="game-content">
+            <h2 class="game-day">يوم الثلاثاء القادم</h2>
+            <h3 class="field-name">🏟️ ملعب الرياض (Riyadh Field)</h3>
+            <div class="game-details">
+                <p><strong>⏰ الوقت:</strong> 09:55 مساءً</p>
+                <p><strong>👤 المدرب:</strong> كابتن أحمد</p>
+            </div>
+            <div class="game-actions">
+                <button class="btn-join dynamically-added-btn" id="joinButton">تسجيل حضور / Join 🥏</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
