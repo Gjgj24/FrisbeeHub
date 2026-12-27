@@ -10,7 +10,10 @@ A web platform for organizing frisbee training sessions, with an Arabic (right-t
 
 | Login | Captain panel | Session cards |
 |---|---|---|
-| ![Login page](screenshots/login.png) | ![Captain panel](screenshots/captain-panel.png) | ![Training session cards](screenshots/session-card.png) |
+| ![Login page](<img width="986" height="557" alt="login png" src="https://github.com/user-attachments/assets/b1576b0a-25ef-445c-9723-ecf58de9c2eb" />
+) | ![Captain panel](<img width="622" height="571" alt="captain-panel png" src="https://github.com/user-attachments/assets/4857fa89-2dae-4a4e-83bd-bf9c8360666e" />
+) | ![Training session cards](<img width="437" height="472" alt="session-card png" src="https://github.com/user-attachments/assets/dc054cda-e46f-4188-90d1-5599b84f792c" />
+) |
 
 ## Features
 
