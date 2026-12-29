@@ -43,3 +43,31 @@ A Power BI dashboard on a synthetic dataset that mirrors the structure above, us
 **Ghadeer Ahmed**
 Information Technology and Computing student, Arab Open University (expected graduation 2027)
 GitHub: [@gjgj24](https://github.com/gjgj24)
+# FrisbeeHub Registration & Attendance Dashboard
+
+An interactive Power BI dashboard analyzing game activity, player registrations, attendance rates, and monthly trends using the FrisbeeHub sample dataset.
+
+[dashboard.png.png]
+
+## Key Metrics
+| Metric | Value |
+| --- | --- |
+| Total Games | 161 |
+| Total Registrations | 1,437 |
+| Overall Attendance Rate | 83.28% |
+
+## Key Insights
+- **Riyadh Field** leads in total registrations across all locations.
+- **Jeddah Field** achieves the highest attendance rate, while overall attendance stands at **83.28%** across **161** games.
+- **Khobar Park** ranks lowest in both total registrations and attendance rate.
+- Registrations peak in **May** and **July**, with noticeable dips in **June** and **September**.
+
+## Tools & Workflow
+- **Power BI Desktop**: Interactive dashboard design, KPI cards, column/line charts, and `location`/`country` slicers.
+- **Power Query**: Data cleaning and standardization (trimming, capitalization, date/time conversion).
+- **Data Modeling & DAX**: Connected relational tables (`games`, `registrations`, `team_players`, `teams`, `users`) and built custom measures (`Total Registration`, `Games Count`, `Attendance Rate`).
+
+## Files
+- `FrisbeeHub_Dashboard.pbix` — Power BI Desktop report file
+- `dashboard.png.png` — Dashboard overview screenshot
+
